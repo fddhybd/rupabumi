@@ -861,146 +861,281 @@ button,input,textarea{
     grid-template-columns:repeat(2,1fr)
   }
 }
-@media(max-width:600px){
-  body{
-    font-size:13px
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+
+  body {
+    font-size: 13px;
+    overflow-x: hidden;
   }
-  .container{
-    width:calc(100% - 32px)
+
+  .container {
+    width: calc(100% - 32px);
   }
-  .site-header{
-    height:62px;
-    padding-inline:16px
+
+  /* HEADER */
+  .site-header {
+    height: 62px;
+    padding-inline: 16px;
+    gap: 8px;
   }
-  .menu-toggle{
-    display:block;
-    order:3
+
+  .brand-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
   }
-  .header-cta{
-    margin-left:auto;
-    padding:9px 12px;
-    font-size:10px
+
+  .menu-toggle {
+    display: block;
+    order: 3;
+    cursor: pointer;
   }
-  .main-nav{
-    display:none;
-    position:absolute;
-    top:61px;
-    left:0;
-    right:0;
-    background:var(--paper);
-    padding:10px 18px 17px;
-    box-shadow:0 10px 18px rgba(40,20,8,.12);
-    flex-direction:column;
-    align-items:stretch;
-    gap:0
+
+  .header-cta {
+    margin-left: auto;
+    padding: 9px 12px;
+    font-size: 10px;
+    white-space: nowrap;
   }
-  .main-nav.open{
-    display:flex
+
+  .header-search {
+    width: 32px;
+    height: 32px;
+    margin: 0;
   }
-  .main-nav a{
-    padding:11px 4px;
-    border-bottom:1px solid var(--line)
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 61px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 12px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    z-index: 1000;
   }
-  .main-nav a.active{
-    border-bottom-color:var(--line);
-    color:var(--brown);
-    font-weight:700
+
+  .main-nav.open {
+    display: flex;
   }
-  .hero{
-    grid-template-columns:1fr;
-    padding-block:34px 28px;
-    gap:22px
+
+  .main-nav a {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
   }
-  .hero h1{
-    font-size:37px
+
+  /* BERANDA */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 34px;
   }
-  .hero-image{
-    height:230px;
-    grid-row:1
+
+  .hero-image {
+    height: 230px;
+    grid-row: 1;
   }
-  .hero-copy{grid-row:2
+
+  .hero-copy {
+    grid-row: 2;
   }
-  .feature-strip{
-    grid-template-columns:1fr
+
+  .hero h1 {
+    font-size: 35px;
   }
-  .feature-card{
-    padding:14px
+
+  .feature-strip {
+    grid-template-columns: 1fr;
   }
-  .section{
-    padding-block:40px
+
+  /* PRODUK */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
-  .section-heading{
-    align-items:flex-start;
-    flex-direction:column;
-    margin-bottom:17px
+
+  .product-photo {
+    height: 145px;
   }
-  .section-heading h2,.story-copy h2,.about-story h2,.contact-details h2{
-    font-size:26px
+
+  .product-info {
+    padding: 10px;
   }
-  .product-grid{
-    gap:11px
+
+  .product-info h3 {
+    font-size: 14px;
   }
-  .product-photo{
-    height:145px
+
+  .product-info p {
+    font-size: 11px;
   }
-  .product-info{
-    padding:10px
+
+  /* TENTANG KAMI */
+  .about-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 30px;
   }
-  .product-info h3{
-    font-size:15px
+
+  .about-story img {
+    display: block;
+    width: 100% !important;
+    max-width: 320px;
+    height: auto !important;
+    object-fit: contain;
+    margin: 0 auto;
   }
-  .product-info p{
-  font-size:10px
+
+  .about-story > div {
+    width: 100%;
+    min-width: 0;
   }
+
+  .about-story h2 {
+    font-size: 26px;
+  }
+
+  .about-story p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* PROSES PENGERJAAN */
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .process-photo {
+    height: 130px;
+  }
+
+  .process-grid h3 {
+    font-size: 13px;
+  }
+
+  .process-grid p {
+    font-size: 11px;
+  }
+
+  /* KONTAK */
+  .contact-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 30px 40px;
+  }
+
+  .contact-details {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contact-details h2 {
+    font-size: 25px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .contact-card > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-card small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+
+  .contact-card > b {
+    flex-shrink: 0;
+  }
+
+  .contact-icon {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+  }
+
+  .contact-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* FOOTER */
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 15px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* DETAIL PRODUK */
+  .detail-card {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .detail-image {
+    min-height: 240px;
+  }
+
 }
-.story{
-grid-template-columns:1fr;
-gap:20px;
-padding-block:5px 42px
+
+/* HP LAYAR KECIL */
+@media (max-width: 420px) {
+
+  .header-cta {
+    padding: 8px 9px;
+    font-size: 9px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-photo {
+    height: 170px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
 }
-.story-image{
-height:220px
-}
-.footer-main{
-grid-template-columns:1fr 1fr;
-gap:25px 18px
-}
-.footer-about{
-grid-column:1 / -1
-}
-.site-footer{
-padding:28px 18px 14px
-}
-.footer-bottom{
-gap:8px;
-flex-direction:column
-}
-.page-intro{
-padding:38px 0px 32px
-}
-.page-intro h1{
-font-size:32px
-}
-.catalog-section{
-padding-top:25px
-}
-.filter-list{
-gap:6 px
-}
-.filter-btn{
-padding:7 px 10 px
-}
-.catalog-card .product-photo{
-height:145 px
-}
-.about-intro{
-padding-block:48 px
-}
-.about-story{
-grid-template-columns:1 fr 1 fr;
-gap:23 px;
-padding-block : 32px;
-}
+
 
 
 /* Pengaturan halaman tunggal */
@@ -1429,8 +1564,13 @@ padding-block : 32px;
       <p>Kerajinan Rotan, Warisan Budaya Melayu.</p>
     </div>
   </section>
-  <section class="about-story container">
-        <img src="logocream.jpg" alt="Logo Rupa Bumi" style="width: auto; height: auto;">
+<section class="about-story container">
+    <img
+        src="logocream.jpg"
+        alt="Logo Rupa Bumi"
+        class="about-logo"
+    >
+
     <div>
       <span class="eyebrow">Merawat Tradisi, Menghadirkan Keindahan</span>
       <h2>Cerita di balik Rupa Bumi</h2>
@@ -1523,32 +1663,88 @@ budaya Melayu yang hangat.</p>
       <p>Kontak, pertanyaan, dan informasi pemesanan produk Rupa Bumi.</p>
     </div>
   </section>
-  <section class="contact-section container">
-    <div class="contact-details">
-      <span class="eyebrow">Mari terhubung</span>
-      <h2>Informasi Kontak UMKM</h2>
-      <p>Silakan hubungi kami melalui informasi berikut untuk bertanya atau melakukan pemesanan.</p>
-      <a class="contact-card" href="https://wa.me/6289518329085" rel="noopener" target="_blank">
-        <span class="contact-icon"><img src="Iconwa.jpg"></span>
-        <span><strong>WhatsApp</strong><small>089518329085</small></span>
-        <b>↗</b>
-      </a>
-      <a class="contact-card" href="https://www.instagram.com/ru.pa.bumi?utm_source=ig_web_button_share_sheet&jplx=ZDNlZDc0MzIxNw==" rel="noopener" target="_blank">
-        <span class="contact-icon"><img src="Iconig.svg"></span>
-        <span><strong>Instagram</strong><small>@rupabumi</small></span>
-        <b>↗</b>
-      </a>
-      <a class="contact-card" href="https://www.google.com/maps/@0.5484482,101.4371044,8a,75y,267.63h,83.18t/data=!3m7!1e1!3m5!1st4emIOMeEyLb4G3HjD2X0w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D6.817253367934285%26panoid%3Dt4emIOMeEyLb4G3HjD2X0w%26yaw%3D267.63016802376285!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" rel="noopener" target="_blank">
-        <span class="contact-icon"><img src="Iconmap.svg"></span>
-        <span><strong>Lokasi UMKM</strong><small>102 Jl. Yos Sudarso Pekanbaru Riau</small></span>
-         <b>↗</b>
-      </a>
-      <a class="contact-card" >
-        <span class="contact-icon"><img src="Iconjam.svg"></span>
-        <span><strong>Jam Operasional</strong><small>Senin - Sabtu<br> 08:00 - 17:00</small></span>
-      </a>
+ 
+<section class="contact-section container">
+
+  <div class="contact-details">
+
+    <span class="eyebrow">Mari terhubung</span>
+
+    <h2>Informasi Kontak UMKM</h2>
+
+    <p>
+      Silakan hubungi kami melalui informasi berikut
+      untuk bertanya atau melakukan pemesanan.
+    </p>
+
+    <a class="contact-card"
+       href="https://wa.me/6289518329085"
+       target="_blank"
+       rel="noopener">
+
+      <span class="contact-icon">
+        <img src="Iconwa.jpg" alt="WhatsApp">
+      </span>
+
+      <span>
+        <strong>WhatsApp</strong>
+        <small>089518329085</small>
+      </span>
+
+      <b>↗</b>
+    </a>
+
+    <a class="contact-card"
+       href="https://www.instagram.com/ru.pa.bumi/"
+       target="_blank"
+       rel="noopener">
+
+      <span class="contact-icon">
+        <img src="Iconig.svg" alt="Instagram">
+      </span>
+
+      <span>
+        <strong>Instagram</strong>
+        <small>@rupabumi</small>
+      </span>
+
+      <b>↗</b>
+    </a>
+
+    <a class="contact-card"
+       href="https://www.google.com/maps/@0.5484482,101.4371044,8a"
+       target="_blank"
+       rel="noopener">
+
+      <span class="contact-icon">
+        <img src="Iconmap.svg" alt="Lokasi">
+      </span>
+
+      <span>
+        <strong>Lokasi UMKM</strong>
+        <small>102 Jl. Yos Sudarso Pekanbaru Riau</small>
+      </span>
+
+      <b>↗</b>
+    </a>
+
+    <div class="contact-card">
+
+      <span class="contact-icon">
+        <img src="Iconjam.svg" alt="Jam Operasional">
+      </span>
+
+      <span>
+        <strong>Jam Operasional</strong>
+        <small>Senin - Sabtu<br>08:00 - 17:00</small>
+      </span>
+
     </div>
-  </section>
+
+  </div>
+
+</section>
+
 </div>
 
 <footer class="site-footer">
